@@ -1,0 +1,21 @@
+{
+    "criteria": {
+        "eat": {
+            "trigger": "minecraft:using_item",
+            "conditions": {
+                "player": {},
+                "item": {
+                    "items": "minecraft:stone_pickaxe",
+                    "components": {
+                        "minecraft:consumable": {
+                            "consume_seconds": 930090
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "ef:open_basket"
+    }
+}

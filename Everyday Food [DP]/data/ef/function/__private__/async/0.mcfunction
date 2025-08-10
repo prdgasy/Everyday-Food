@@ -1,0 +1,1 @@
+execute if score $index_valid __variable__ matches 1.. run function ef:__private__/while_loop/0

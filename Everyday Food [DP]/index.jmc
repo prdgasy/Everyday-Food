@@ -1,0 +1,39 @@
+import "src/typewriter";
+import "src/settings";
+loop_check();
+function loop_check() {
+    day_check();
+    schedule function loop_check() 120s; // remettre a 120s pour le vrai. Est a 5s pour les tests
+}
+
+
+// @description Test si nous sommes un nouveau jour
+// - Check le passage du tick 24000 > 0
+function day_check() {
+    $old_tick = $current_tick;
+    $current_tick = time query day;
+    if ($old_tick < $current_tick) {
+        is_new_day();
+    }
+}
+
+function uninstall() {
+    Text.tellraw(@s, '&cEveryday Food &l♦ &cUninstall complete.');
+}
+// @description Nouveau jour
+// Execute les actions journalière
+function is_new_day() {
+    typeWriter.input('@a[tag=ef.show_notif, tag=ef.everyday_basket]', 'playsound minecraft:block.comparator.click ambient @a[tag=ef.show_notif, tag=ef.everyday_basket] ~ ~ ~ .3 2', 'Everyday Food §l♦ §rYou received a Food Basket!', 'white');
+    give @a[tag = ef.everyday_basket] stone_pickaxe[!tool, !attribute_modifiers, !max_damage, custom_data = { ef:food_basket }, food = { can_always_eat:true, nutrition:0, saturation:0 }, consumable = { consume_seconds:930090 }, custom_name = { text: 'Food Basket', color:'gold', italic: false }, lore = [{ text: 'Everyday Food', color: 'blue', italic: false }, { text: 'Right-click to open', color: 'gray', italic: false } ], item_model = 'ef:food_basket' ];
+}
+
+// @description Ouvre le panier de nourriture et give au joueur
+function open_basket() {
+    advancement revoke @s only ef:open_basket;
+    item replace entity @s weapon.mainhand with air;
+    execute at @s run playsound minecraft:block.barrel.open ambient @s ~ ~ ~ 1 2;
+    loot give @s loot { "type":"minecraft:generic", "pools":[{ "rolls":{ "type":"minecraft:uniform", "min":4, "max":6 }, "entries":[{ "type":"minecraft:item", "name":"minecraft:cooked_beef", "weight":6 }, { "type":"minecraft:item", "name":"minecraft:cooked_porkchop", "weight":6 }, { "type":"minecraft:item", "name":"minecraft:cooked_mutton", "weight":5 }, { "type":"minecraft:item", "name":"minecraft:cooked_chicken", "weight":5 }, { "type":"minecraft:item", "name":"minecraft:cooked_rabbit", "weight":2 }, { "type":"minecraft:item", "name":"minecraft:cooked_cod", "weight":3 }, { "type":"minecraft:item", "name":"minecraft:cooked_salmon", "weight":3 }, { "type":"minecraft:item", "name":"minecraft:baked_potato", "weight":5 }, { "type":"minecraft:item", "name":"minecraft:bread", "weight":5 }, { "type":"minecraft:item", "name":"minecraft:pumpkin_pie", "weight":2 }, { "type":"minecraft:item", "name":"minecraft:apple", "weight":4 }, { "type":"minecraft:item", "name":"minecraft:carrot", "weight":4 }, { "type":"minecraft:item", "name":"minecraft:beetroot", "weight":3 }, { "type":"minecraft:item", "name":"minecraft:melon_slice", "weight":4 }, { "type":"minecraft:item", "name":"minecraft:sweet_berries", "weight":4 }, { "type":"minecraft:item", "name":"minecraft:glow_berries", "weight":4 }, { "type":"minecraft:item", "name":"minecraft:rabbit_stew", "weight":1 }, { "type":"minecraft:item", "name":"minecraft:golden_carrot", "weight":1 } ] } ] };
+}
+
+
+new advancement(open_basket) { "criteria":{ "eat":{ "trigger":"minecraft:using_item", "conditions":{ "player":{ }, "item":{ "items":"minecraft:stone_pickaxe", "components":{ "minecraft:consumable":{ "consume_seconds":930090 } } } } } }, "rewards":{ "function":"ef:open_basket" } }

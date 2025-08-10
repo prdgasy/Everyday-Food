@@ -1,0 +1,33 @@
+class typeWriter {
+    // @description Send a actionbar with a typewriter effect
+    // @param selector: player(s) who will receive the title
+    // @param command: command played every tick of text
+    // @param text: simple string
+    // @param text_color
+    @lazy function input(selector, command, text, text_color) {
+        ::typeWriter.selector = $selector;
+        ::typeWriter.command = $command;
+        ::typeWriter.text = $text;
+        ::typeWriter.text_color = $text_color;
+        typeWriter.emit();
+    }
+
+    function emit() {
+        $index = 0;
+        ::typeWriter.index = 0;
+        $index_valid = true;
+        async while ($index_valid) {
+            execute run {
+                $$index_valid ?= ::typeWriter.text_emit = ::typeWriter.text[0:$(index)];
+            } with ::typeWriter;
+            if ($index_valid) {
+                execute run {
+                    $title $(selector) actionbar { text: '$(text_emit)', color: $(text_color) };
+                    $execute at $(selector) run $(command);
+                } with ::typeWriter;
+            }
+            $index++;
+            ::typeWriter.index = $index;
+        } 1t;
+    }
+}

@@ -1,0 +1,1 @@
+$execute store success score $index_valid __variable__ run data modify storage ef:ef typeWriter.text_emit set string storage ef:ef typeWriter.text 0 $(index)

@@ -1,0 +1,7 @@
+{
+    "namespace": "ef",
+    "description": "",
+    "pack_format": "71",
+    "target": "index.jmc",
+    "output": "."
+}

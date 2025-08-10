@@ -1,0 +1,1 @@
+execute as @a run function ef:__private__/anonymous/2

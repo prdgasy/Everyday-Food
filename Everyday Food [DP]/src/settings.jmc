@@ -1,0 +1,34 @@
+Scoreboard.add(ef.settings, trigger);
+Player.firstJoin(() => {
+    tag @s add ef.everyday_basket;
+    tag @s add ef.show_notif;
+});
+class Settings {
+    @add(__tick__) function trigger_main() {
+        execute as @a run {
+            if (ef.settings:@s != 0) {
+                Settings.indexer();
+            }
+            scoreboard players set @a ef.settings 0;
+            scoreboard players enable @a ef.settings;
+        }
+    }
+
+    function indexer() {
+        if (ef.settings:@s == 2) {
+            if (entity @s[tag = ef.everyday_basket]) { tag @s remove ef.everyday_basket; } else { tag @s add ef.everyday_basket; }
+        } else if (ef.settings:@s == 3) {
+            if (entity @s[tag = ef.show_notif]) { tag @s remove ef.show_notif; } else { tag @s add ef.show_notif; }
+        }
+        ::Settings.toggle_0 = '§a[ON]';
+        ::Settings.toggle_1 = '§a[ON]';
+        if (entity @s[tag = !ef.everyday_basket]) { ::Settings.toggle_0 = '§c[OFF]'; }
+        if (entity @s[tag = !ef.show_notif]) { ::Settings.toggle_1 = '§c[OFF]'; }
+        Settings.open() with ::Settings;
+    }
+
+    function open() {
+        $tellraw @s ["", { "text":"\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n-- ", "color":"dark_gray" }, { "text":"Everyday Food ", "color":"white" }, { "text":"\u2666", "bold":true, "color":"white" }, { "text":" Settings", "color":"aqua" }, { "text":" --", "color":"dark_gray" }, { "text":"\n " }, { "text":"$(toggle_0)", "click_event":{ "action":"run_command", "command":"/trigger ef.settings set 2" } }, { "text":" \u2666", "bold":true, "color":"dark_gray" }, { "text":" Enable everyday basket", "color":"light_purple" }, { "text":" " }, { "text":"(?)", "italic":true, "color":"gray", "hover_event":{ "action":"show_text", "value":"Enable or disable receiving a Food Basket everyday." } }, { "text":"\n " }, { "text":"$(toggle_1)", "click_event":{ "action":"run_command", "command":"/trigger ef.settings set 3" } }, { "text":" \u2666 ", "bold":true, "color":"dark_gray" }, { "text":"Show notification when receiving basket", "color":"light_purple" }, { "text":" " }, { "text":"(?)", "italic":true, "color":"gray", "hover_event":{ "action":"show_text", "value":"Display or hide the actionbar notification when receiving a Food Basket." } }, { "text":"\n" }, { "text":"----", "color":"dark_gray" } ];
+        execute at @s run playsound minecraft:block.comparator.click ambient @s ~ ~ ~ 1 1;
+    }
+}

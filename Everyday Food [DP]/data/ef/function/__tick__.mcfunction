@@ -1,0 +1,1 @@
+function ef:settings/trigger_main
